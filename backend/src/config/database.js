@@ -21,10 +21,11 @@ const AppDataSource = new DataSource({
   synchronize: false,
   logging: false,
   ssl: {
-    rejectUnauthorized: false // This is needed if you're connecting to services like Heroku or Railway
+    ca: process.env.DB_SSL_CA,
+    rejectUnauthorized: true,
   },
   entities: [
-    User,                  
+    User,
     Volunteer,
     Coordinator,
     Organization,

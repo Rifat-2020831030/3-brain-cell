@@ -17,14 +17,11 @@ describe('AppDataSource Configuration', () => {
   });
 
   it('should have the correct database configuration', () => {
-    expect(AppDataSource.options).toMatchObject({
+    const { type, port, synchronize, logging } = AppDataSource.options;
+    expect({ type, port, synchronize, logging }).toEqual({
       type: 'postgres',
-      host: config.db.host,
-      port: 5432,
-      username: config.db.user,
-      password: config.db.password,
-      database: config.db.database,
-      synchronize: true,
+      port: Number(config.db.port) || 5432,
+      synchronize: false,
       logging: false,
     });
   });

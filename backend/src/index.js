@@ -18,12 +18,18 @@ const userRoutes = require('./routes/userRoutes');
 const app = express();
 const server = http.createServer(app);
 
+// Preserve the request shape used by the routes before Express 5.
+app.set('query parser', 'extended');
 app.use(express.json());
 app.use(cors());
 
 
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 
 app.use('/auth', authRoutes);
 app.use('/profile', profileRoutes );

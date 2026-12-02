@@ -19,6 +19,9 @@ logs/
 dist/
 build/
 
+# Jest coverage reports
+/coverage/
+
 # Dependency directories
 jspm_packages/
 
